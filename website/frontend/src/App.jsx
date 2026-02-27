@@ -1,13 +1,19 @@
 
 import './App.css'
-import Compiler from './components/Compiler'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Problems from "./pages/Problems";
+import ProblemDetail from "./pages/ProblemDetail";
+import Dashboard from './pages/Dashboard';
 function App() {
-  
   return (
-    <>
-      <Compiler/>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/" element={<Problems />} />
+        <Route path="/problem/:id" element={<ProblemDetail />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

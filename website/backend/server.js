@@ -1,14 +1,15 @@
 const express=require('express')
 const cors=require('cors');
 const axios = require("axios");
-
-const PORT=5000;
+const problemRoutes = require("./routes/problemRoutes");
+const dotenv=require('dotenv');
+dotenv.config();
 const app=express();
 app.use(cors({
     origin:"http://localhost:5173"
 }))
 app.use(express.json());
-
+app.use("/api/problems", problemRoutes);
 
 app.post("/run", async (req, res) => {
   try {
@@ -36,6 +37,6 @@ app.post("/run", async (req, res) => {
   }
 });
 
-app.listen(PORT,()=>{
+app.listen(process.env.PORT,()=>{
     console.log(`server runs at port ${PORT}`)
 })
