@@ -10,8 +10,9 @@ function Problems() {
   useEffect(() => {
     const fetchProblems = async () => {
       try {
-        const res = await API.get("/problems");
-        setProblems(res.data);
+        const res = await API.get("/problems?page=1&limit=20");
+
+        setProblems(res.data); // FIXED
       } catch (error) {
         console.error("Error fetching problems:", error);
       } finally {
@@ -25,6 +26,7 @@ function Problems() {
   return (
     <>
       <Navbar />
+
       <div style={{ padding: "20px", maxWidth: "800px", margin: "auto" }}>
         <h2>Problem List</h2>
 
@@ -32,7 +34,7 @@ function Problems() {
           <p>Loading...</p>
         ) : (
           problems.map((problem) => (
-            <ProblemCard key={problem._id} problem={problem} />
+            <ProblemCard key={problem.problemId} problem={problem} />
           ))
         )}
       </div>

@@ -28,25 +28,38 @@ function ProblemDetail() {
       <Navbar />
 
       <div style={{ display: "flex", height: "90vh" }}>
+
         <div style={{ width: "50%", padding: "20px", overflowY: "auto" }}>
           <h2>{problem.title}</h2>
+
+          <p><strong>Difficulty:</strong> {problem.difficulty}</p>
+
           <p>{problem.description}</p>
 
-          <h4>Constraints:</h4>
-          <p>{problem.constraints}</p>
+          <p><strong>Acceptance Rate:</strong> {problem.acceptanceRate}%</p>
 
-          <h4>Examples:</h4>
-          {problem.examples?.map((ex, index) => (
-            <div key={index} style={{ background: "#f4f4f4", padding: "10px", marginBottom: "10px" }}>
-              <p><strong>Input:</strong> {ex.input}</p>
-              <p><strong>Output:</strong> {ex.output}</p>
-            </div>
-          ))}
+          <p><strong>Likes:</strong> {problem.likes}</p>
+
+          <h4>Companies:</h4>
+          <ul>
+            {problem.companies?.map((c, i) => (
+              <li key={i}>{c}</li>
+            ))}
+          </ul>
+
+          <h4>Topics:</h4>
+          <ul>
+            {problem.relatedTopics?.map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ul>
+
         </div>
 
         <div style={{ width: "50%", padding: "20px" }}>
           <Compiler />
         </div>
+
       </div>
     </>
   );

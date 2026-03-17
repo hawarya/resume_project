@@ -1,11 +1,12 @@
 const express = require("express");
 const router = express.Router();
+
 const {
-  getAllProblems,
+  getProblems,
   getProblemById
 } = require("../controllers/problemController");
 
-router.get("/", getAllProblems);
+router.get("/", getProblems);
 router.get("/:id", getProblemById);
 
 module.exports = router;
